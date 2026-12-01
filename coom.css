@@ -1,0 +1,61 @@
+/* ===== coom.css — บอร์ด Kanban (เรียบง่าย) ===== */
+:root {
+  --paper:#f6f7f6; --ink:#1d2b28; --muted:#6a7773; --line:#dde3e0; --accent:#12423a;
+  --po:#7b4fa8; --dev:#3b6fb6; --tester:#c46a12; --qa:#2e8b57;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; margin: 0; }
+body { font-family: "Sarabun","Noto Sans Thai",system-ui,sans-serif; font-size: 1rem; line-height: 1.55; color: var(--ink); background: var(--paper); }
+
+/* ส่วนหัว */
+.site-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem 2rem; background: var(--accent); color: #fff; padding: 1.25rem 1.25rem; }
+.site-header h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; line-height: 1.3; }
+.course { margin: 0 0 0.15rem; font-size: 0.85rem; color: #bfd9d2; }
+.deadline { margin: 0.25rem 0 0; color: #e3f1ed; }
+.deadline b { color: #fff; }
+.progress { min-width: 13rem; }
+.progress span { display: block; color: #bfd9d2; font-size: 0.9rem; }
+.progress b { font-size: 1.7rem; line-height: 1.1; }
+.bar { height: 0.5rem; margin-top: 0.3rem; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #7fe0a3; transition: width .3s; }
+
+main { width: 100%; padding: 1rem 1.25rem 2rem; }
+
+/* ทีม + กติกา */
+.info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+.team { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.member { white-space: nowrap; }
+.dot { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.4rem; border-radius: 50%; background: var(--muted); }
+.dot.po { background: var(--po); } .dot.dev { background: var(--dev); } .dot.tester { background: var(--tester); } .dot.qa { background: var(--qa); }
+.rule { margin: 0; color: var(--muted); }
+
+.hint { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.hint button { font: inherit; padding: 0.1rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--muted); cursor: pointer; }
+.hint button:hover { color: var(--ink); border-color: var(--muted); }
+button:focus-visible, summary:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+
+/* บอร์ด */
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; align-items: stretch; }
+.col { background: #eceeed; border-radius: 8px; padding: 0.6rem; min-height: 16rem; transition: background .15s; }
+.col.over { background: #d9e8e2; outline: 2px dashed var(--accent); outline-offset: -4px; }
+.col h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.count { margin-left: 0.3rem; padding: 0 0.5rem; border-radius: 999px; background: #fff; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+.col-body { display: flex; flex-direction: column; gap: 0.5rem; min-height: 10rem; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.75rem; cursor: grab; }
+.card.dragging { opacity: 0.4; }
+.card .top { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+.card .top b { color: var(--ink); }
+.card h3 { margin: 0.15rem 0; font-size: 1rem; line-height: 1.35; }
+.who { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.card details { margin-top: 0.3rem; font-size: 0.9rem; }
+.card summary { cursor: pointer; color: var(--accent); }
+.card dt { margin-top: 0.4rem; color: var(--muted); font-weight: 600; }
+.card dd { margin: 0; }
+.moves { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; }
+.moves button { flex: 1; font: inherit; font-size: 0.9rem; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; background: #f6f7f6; cursor: pointer; }
+.moves button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.moves button:disabled { opacity: 0.35; cursor: default; }
+
+@media (max-width: 1000px) { .board { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .board { grid-template-columns: 1fr; } .col { min-height: 0; } }

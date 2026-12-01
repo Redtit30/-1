@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บอร์ดงาน Kanban — ระบบยืมอุปกรณ์คอมพิวเตอร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="coom.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div>
+      <p class="course">31901-2008 | DEVOPS</p>
+      <h1>บอร์ดงาน: ระบบยืมอุปกรณ์คอมพิวเตอร์</h1>
+      <p class="deadline">กำหนดส่งงาน: <b>ไม่เกิน 15 สัปดาห์</b></p>
+    </div>
+    <div class="progress">
+      <span>เสร็จแล้ว</span>
+      <b id="done-n"></b>
+      <div class="bar"><i id="bar-fill"></i></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="info">
+      <div class="team"><span class="member"><i class="dot po"></i><b>PO</b> พัชรพร สมกุล</span><span class="member"><i class="dot dev"></i><b>Dev</b> ธีรพัฒน์ คำดำ</span><span class="member"><i class="dot tester"></i><b>Tester</b> กฤษณะ ชุบไธสงค์</span><span class="member"><i class="dot qa"></i><b>QA</b> นครินท์ เกตุถูงงา</span></div>
+      <p class="rule">สิทธิ์: ผู้ใช้ทั่วไปยกเลิกการยืม/จองของคนอื่นไม่ได้ ยกเว้นแอดมิน (TASK-08)</p>
+    </div>
+
+    <div class="hint">
+      <span>ลากการ์ดไปวางในคอลัมน์ หรือกดปุ่ม "ไปต่อ" / "ย้อน" บนการ์ด</span>
+      <button type="button" id="reset">รีเซ็ต</button>
+    </div>
+
+    <div class="board">
+      <section class="col" data-col="todo">
+        <h2>To Do <span class="count"></span></h2>
+        <div class="col-body">
+        <article class="card" draggable="true" id="TASK-10" data-role="qa" data-status="todo" data-init="todo">
+          <div class="top"><b>TASK-10</b><span class="week">ส่งสัปดาห์ที่ 13</span></div>
+          <h3>ตรวจรับคุณภาพก่อนส่งมอบ</h3>
+          <p class="who"><i class="dot qa"></i>QA · นครินท์ เกตุถูงงา</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>ตรวจรับงานทั้งหมดตามเกณฑ์ และตรวจหน้าล็อกอิน</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ไม่มีข้อผิดพลาดค้าง / เปิดได้ทุกหน้า</dd><dt>ความสำคัญ</dt><dd>Medium</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-11" data-role="po" data-status="todo" data-init="todo">
+          <div class="top"><b>TASK-11</b><span class="week">ส่งสัปดาห์ที่ 15</span></div>
+          <h3>ส่งมอบงานให้ลูกค้า</h3>
+          <p class="who"><i class="dot po"></i>PO · พัชรพร สมกุล</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>รวมไฟล์ทั้งหมดส่งลูกค้าพร้อมคำอธิบาย</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ลูกค้าเปิดได้ครบและรับงาน</dd><dt>ความสำคัญ</dt><dd>Medium</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        </div>
+      </section>
+      <section class="col" data-col="doing">
+        <h2>Doing <span class="count"></span></h2>
+        <div class="col-body">
+        <article class="card" draggable="true" id="TASK-09" data-role="tester" data-status="doing" data-init="doing">
+          <div class="top"><b>TASK-09</b><span class="week">ส่งสัปดาห์ที่ 11</span></div>
+          <h3>ทดสอบการยืม จอง และคืน</h3>
+          <p class="who"><i class="dot tester"></i>Tester · กฤษณะ ชุบไธสงค์</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>ทดสอบยืม จอง คืน ยกเลิก ทั้งบัญชีผู้ใช้ทั่วไปและแอดมิน</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ทุกกรณีผ่านตามเกณฑ์ของ TASK-01 ถึง 08</dd><dt>ความสำคัญ</dt><dd>High</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        </div>
+      </section>
+      <section class="col" data-col="review">
+        <h2>Review <span class="count"></span></h2>
+        <div class="col-body">
+        <article class="card" draggable="true" id="TASK-07" data-role="dev" data-status="review" data-init="review">
+          <div class="top"><b>TASK-07</b><span class="week">ส่งสัปดาห์ที่ 8</span></div>
+          <h3>หน้าสมัครสมาชิกและล็อกอิน</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>ทำหน้า index.html ให้สมัครก่อนจึงล็อกอินเข้าระบบได้</dd><dt>เกณฑ์ตรวจรับ</dt><dd>สมัครแล้วล็อกอินได้ / ยังไม่สมัครล็อกอินไม่ได้</dd><dt>ความสำคัญ</dt><dd>High</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-08" data-role="dev" data-status="review" data-init="review">
+          <div class="top"><b>TASK-08</b><span class="week">ส่งสัปดาห์ที่ 9</span></div>
+          <h3>สิทธิ์แอดมินยกเลิกการยืม/จอง</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>แอดมินยกเลิกได้ทุกรายการ ผู้ใช้ทั่วไปยกเลิกของคนอื่นไม่ได้</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ผู้ใช้ทั่วไปยกเลิกของคนอื่นไม่ได้ / แอดมินยกเลิกได้ทั้งหมด</dd><dt>ความสำคัญ</dt><dd>High</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        </div>
+      </section>
+      <section class="col" data-col="done">
+        <h2>Done <span class="count"></span></h2>
+        <div class="col-body">
+        <article class="card" draggable="true" id="TASK-01" data-role="dev" data-status="done" data-init="done">
+          <div class="top"><b>TASK-01</b><span class="week">ส่งสัปดาห์ที่ 2</span></div>
+          <h3>แสดงรายการอุปกรณ์</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>แสดงอุปกรณ์ 25 รายการ พร้อมรหัสและสถานะ</dd><dt>เกณฑ์ตรวจรับ</dt><dd>รหัสไม่ซ้ำ / สถานะถูกต้อง / เปิดหน้าเว็บได้</dd><dt>ความสำคัญ</dt><dd>High</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-02" data-role="dev" data-status="done" data-init="done">
+          <div class="top"><b>TASK-02</b><span class="week">ส่งสัปดาห์ที่ 3</span></div>
+          <h3>ปุ่มยืมและปุ่มจองแยกกัน</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>ทำปุ่มยืมกับปุ่มจองแยกคอลัมน์ ชิ้นที่จองแล้วยืมซ้ำไม่ได้</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ปุ่มอยู่แยกกัน / ชิ้นที่จองแล้วกดยืมไม่ได้</dd><dt>ความสำคัญ</dt><dd>High</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-03" data-role="dev" data-status="done" data-init="done">
+          <div class="top"><b>TASK-03</b><span class="week">ส่งสัปดาห์ที่ 4</span></div>
+          <h3>แท็บแยกสถานะอุปกรณ์</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>แท็บ ว่าง / ยืมแล้ว / จองแล้ว ชิ้นย้ายแท็บอัตโนมัติ</dd><dt>เกณฑ์ตรวจรับ</dt><dd>กดยืมหรือจองแล้วชิ้นนั้นย้ายแท็บถูกต้อง</dd><dt>ความสำคัญ</dt><dd>Medium</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-04" data-role="dev" data-status="done" data-init="done">
+          <div class="top"><b>TASK-04</b><span class="week">ส่งสัปดาห์ที่ 5</span></div>
+          <h3>กราฟสถานะและวันที่ต้องคืน</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>กราฟด้านบนบอกว่าชิ้นไหนว่าง ถูกยืม และต้องคืนเมื่อไร</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ตัวเลขในกราฟตรงกับตาราง / แสดงวันคืนของชิ้นที่ถูกยืม</dd><dt>ความสำคัญ</dt><dd>Medium</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-05" data-role="dev" data-status="done" data-init="done">
+          <div class="top"><b>TASK-05</b><span class="week">ส่งสัปดาห์ที่ 6</span></div>
+          <h3>นาฬิกา ช่องกรอกชื่อ และกำหนดคืน</h3>
+          <p class="who"><i class="dot dev"></i>Dev · ธีรพัฒน์ คำดำ</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>เพิ่มนาฬิกา ช่องกรอกชื่อก่อนยืม และตั้งวัน-เวลาคืนได้</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ไม่กรอกชื่อยืมไม่ได้ / ตั้งเวลาย้อนหลังไม่ได้</dd><dt>ความสำคัญ</dt><dd>Medium</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        <article class="card" draggable="true" id="TASK-06" data-role="po" data-status="done" data-init="done">
+          <div class="top"><b>TASK-06</b><span class="week">ส่งสัปดาห์ที่ 1</span></div>
+          <h3>รวบรวมความต้องการลูกค้า IT</h3>
+          <p class="who"><i class="dot po"></i>PO · พัชรพร สมกุล</p>
+          <details><summary>รายละเอียด</summary>
+            <dl><dt>งานที่ต้องทำ</dt><dd>สรุปความต้องการ: แสดงอุปกรณ์อย่างน้อย 3 รายการ และมีปุ่มจองแยกจากปุ่มยืม</dd><dt>เกณฑ์ตรวจรับ</dt><dd>ข้อกำหนดครบและลูกค้าตรวจรับแล้ว</dd><dt>ความสำคัญ</dt><dd>High</dd></dl>
+          </details>
+          <div class="moves"><button type="button" class="prev">← ย้อน</button><button type="button" class="next">ไปต่อ →</button></div>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+<script>
+  const STATES = ['todo', 'doing', 'review', 'done'], KEY = 'coom_kanban';
+  const cards = [...document.querySelectorAll('.card')];
+  const bodies = {};
+  document.querySelectorAll('.col').forEach(c => bodies[c.dataset.col] = c.querySelector('.col-body'));
+
+  function place(card, s) {
+    bodies[s].appendChild(card);
+    card.dataset.status = s;
+    const i = STATES.indexOf(s);
+    card.querySelector('.prev').disabled = i === 0;
+    card.querySelector('.next').disabled = i === STATES.length - 1;
+  }
+  function update() {
+    STATES.forEach(s => bodies[s].closest('.col').querySelector('.count').textContent = bodies[s].children.length);
+    const done = cards.filter(c => c.dataset.status === 'done').length;
+    document.getElementById('done-n').textContent = done + ' / ' + cards.length;
+    document.getElementById('bar-fill').style.width = (done / cards.length * 100) + '%';
+  }
+  function move(card, s) {
+    place(card, s); update();
+    try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(cards.map(c => [c.id, c.dataset.status])))); } catch (e) {}
+  }
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  cards.forEach(c => place(c, STATES.includes(saved[c.id]) ? saved[c.id] : c.dataset.init));
+  update();
+
+  /* กดปุ่มย้ายทีละช่อง */
+  document.querySelector('.board').addEventListener('click', e => {
+    const b = e.target.closest('.prev, .next'); if (!b) return;
+    const c = b.closest('.card'), i = STATES.indexOf(c.dataset.status);
+    move(c, STATES[i + (b.classList.contains('next') ? 1 : -1)]);
+  });
+
+  /* ลากแล้วปล่อย (ปล่อยตรงไหนของคอลัมน์ก็ได้) */
+  cards.forEach(c => {
+    c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', c.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
+    c.addEventListener('dragend', () => c.classList.remove('dragging'));
+  });
+  document.querySelectorAll('.col').forEach(col => {
+    col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('over'); });
+    col.addEventListener('dragleave', e => { if (!col.contains(e.relatedTarget)) col.classList.remove('over'); });
+    col.addEventListener('drop', e => {
+      e.preventDefault(); col.classList.remove('over');
+      const c = document.getElementById(e.dataTransfer.getData('text/plain'));
+      if (c) move(c, col.dataset.col);
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', () => { cards.forEach(c => move(c, c.dataset.init)); });
+</script>
+</body>
+</html>
